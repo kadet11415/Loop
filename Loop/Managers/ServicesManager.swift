@@ -28,6 +28,7 @@ class ServicesManager {
     
     weak var servicesManagerDelegate: ServicesManagerDelegate?
     weak var servicesManagerDosingDelegate: ServicesManagerDosingDelegate?
+    weak var deviceDataManager: DeviceDataManager?
     
     private var services = [Service]()
 
@@ -410,5 +411,75 @@ extension Service {
             "serviceIdentifier": pluginIdentifier,
             "state": rawState
         ]
+    }
+}
+
+// MARK: - RemoteProfileActionDelegate
+
+extension ServicesManager: RemoteProfileActionDelegate {
+    @MainActor
+    func activateRemoteProfile(name: String, verify: (GlucoseRangeSchedule, CarbRatioSchedule, BasalRateSchedule, InsulinSensitivitySchedule) throws -> Void) async throws {
+        do {
+            guard let deviceDataManager else {
+                throw RemoteProfileActionError.unavailable
+            }
+            let viewModel = ProfileViewModel(therapySettings: deviceDataManager.loopManager.therapySettings, delegate: deviceDataManager)
+            guard deviceDataManager.pumpSupportedIncrements() != nil else {
+                throw RemoteProfileActionError.noPump
+            }
+            guard let profile = try viewModel.savedProfile(named: name) else {
+                throw RemoteProfileActionError.profileNotFound(name)
+            }
+            try profile.verify(with: verify)
+            if case .failure(let error) = viewModel.validateProfile(profile) {
+                throw error
+            }
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+                viewModel.loadProfile(profile: profile) { result in
+                    switch result {
+                    case .success:
+                        continuation.resume()
+                    case .failure(let error):
+                        continuation.resume(throwing: error)
+                    }
+                }
+            }
+            sendRemoteProfileNotification(name: name, error: nil)
+        } catch {
+            sendRemoteProfileNotification(name: name, error: error)
+            throw error
+        }
+    }
+
+    private func sendRemoteProfileNotification(name: String, error: Error?) {
+        let notification = UNMutableNotificationContent()
+        let title = String(format: NSLocalizedString("Remote Profile Switch: %1$@", comment: "The message for a remote profile switch notification. (1: profile name)"), name)
+        notification.body = [title, error?.localizedDescription ?? "Success!"].joined(separator: "\n")
+        notification.sound = .default
+
+        let request = UNNotificationRequest(
+            identifier: error == nil ? "com.loopkit.Loop.RemoteProfile" : "com.loopkit.Loop.RemoteProfileFailure",
+            content: notification,
+            trigger: nil
+        )
+
+        UNUserNotificationCenter.current().add(request)
+    }
+
+    enum RemoteProfileActionError: LocalizedError {
+        case unavailable
+        case noPump
+        case profileNotFound(String)
+
+        var errorDescription: String? {
+            switch self {
+            case .unavailable:
+                return NSLocalizedString("Profile switching is not available", comment: "Remote profile switch error description: device data manager missing.")
+            case .noPump:
+                return NSLocalizedString("No pump is configured", comment: "Remote profile switch error description: no pump.")
+            case .profileNotFound(let name):
+                return String(format: NSLocalizedString("No saved profile named %1$@", comment: "Remote profile switch error description: profile not found. (1: profile name)"), name)
+            }
+        }
     }
 }

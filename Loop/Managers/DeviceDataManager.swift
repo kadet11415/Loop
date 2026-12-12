@@ -433,6 +433,7 @@ final class DeviceDataManager {
         )
         
         statefulPluginManager = StatefulPluginManager(pluginManager: pluginManager, servicesManager: servicesManager)
+        servicesManager.deviceDataManager = self
         
         let criticalEventLogs: [CriticalEventLog] = [settingsManager.settingsStore, glucoseStore, carbStore, dosingDecisionStore, doseStore, deviceLog, alertManager.alertStore]
         criticalEventLogExportManager = CriticalEventLogExportManager(logs: criticalEventLogs,
@@ -1671,6 +1672,10 @@ extension DeviceDataManager: TherapySettingsViewModelDelegate {
                 completion(.success(deliveryLimits))
             }
         }
+    }
+    
+    func updateCurrentProfileName() {
+        loopManager.updateCurrentProfileName()
     }
     
     func saveCompletion(therapySettings: TherapySettings) {
