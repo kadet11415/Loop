@@ -2196,6 +2196,16 @@ extension StatusTableViewController: AddEditOverrideTableViewControllerDelegate 
 
 extension StatusTableViewController {
     fileprivate func addCGMManager(withIdentifier identifier: String) {
+        // Experimental (work-in-progress) CGM drivers require an explicit disclaimer acknowledgment.
+        let lowered = identifier.lowercased()
+        if lowered.contains("aidex") || lowered.contains("ottai") {
+            presentExperimentalCGMDisclaimer(for: identifier)
+            return
+        }
+        performAddCGMManager(withIdentifier: identifier)
+    }
+
+    private func performAddCGMManager(withIdentifier identifier: String) {
         switch deviceManager.setupCGMManager(withIdentifier: identifier) {
         case .failure(let error):
             log.error("Failure to setup CGM manager with identifier '%{public}@': %{public}@", identifier, String(describing: error))
@@ -2209,6 +2219,20 @@ extension StatusTableViewController {
                 log.default("CGM manager with identifier '%{public}@' created and onboarded", identifier)
             }
         }
+    }
+
+    /// Shows the work-in-progress disclaimer for experimental CGM drivers.
+    /// The "Next" button doubles as the user's confirmation that they have read and agreed to it.
+    private func presentExperimentalCGMDisclaimer(for identifier: String) {
+        let alert = UIAlertController(
+            title: NSLocalizedString("Work in progress", comment: "Title of the disclaimer shown before setting up an experimental CGM driver"),
+            message: NSLocalizedString("This CGM driver is a work in progress and may behave unexpectedly or contain errors. By continuing, you confirm that you have read and agree to this warning.", comment: "Disclaimer text shown before setting up an experimental CGM driver"),
+            preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Next", comment: "Button confirming the user has read and agreed to the experimental CGM driver disclaimer"), style: .default) { [weak self] _ in
+            self?.performAddCGMManager(withIdentifier: identifier)
+        })
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: "The action of canceling the experimental CGM driver disclaimer"), style: .cancel))
+        present(alert, animated: true)
     }
 }
 

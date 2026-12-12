@@ -3184,6 +3184,36 @@
         }
       }
     },
+    "Next" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Далее"
+          }
+        }
+      }
+    },
+    "This CGM driver is a work in progress and may behave unexpectedly or contain errors. By continuing, you confirm that you have read and agree to this warning." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эта версия драйвера CGM находится в разработке и может работать неожиданным образом или содержать ошибки. Продолжая, вы подтверждаете, что прочитали это предупреждение и соглашаетесь с ним."
+          }
+        }
+      }
+    },
+    "Work in progress" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В разработке"
+          }
+        }
+      }
+    },
     "⚠️" : {
       "localizations" : {
         "da" : {
