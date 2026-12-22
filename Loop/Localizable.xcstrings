@@ -3184,36 +3184,6 @@
         }
       }
     },
-    "Next" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Далее"
-          }
-        }
-      }
-    },
-    "This CGM driver is a work in progress and may behave unexpectedly or contain errors. By continuing, you confirm that you have read and agree to this warning." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Эта версия драйвера CGM находится в разработке и может работать неожиданным образом или содержать ошибки. Продолжая, вы подтверждаете, что прочитали это предупреждение и соглашаетесь с ним."
-          }
-        }
-      }
-    },
-    "Work in progress" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В разработке"
-          }
-        }
-      }
-    },
     "⚠️" : {
       "localizations" : {
         "da" : {
@@ -10251,7 +10221,7 @@
       }
     },
     "Cancel" : {
-      "comment" : "Button label for cancel\nButton text to cancel\nCancel button for reset loop alert\nCancel export button title\nThe title of the cancel action in an action sheet",
+      "comment" : "Button label for cancel\nButton text to cancel\nCancel button for reset loop alert\nCancel export button title\nThe action of canceling the experimental CGM driver disclaimer\nThe title of the cancel action in an action sheet",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -28105,6 +28075,17 @@
         }
       }
     },
+    "Next" : {
+      "comment" : "Button confirming the user has read and agreed to the experimental CGM driver disclaimer",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Далее"
+          }
+        }
+      }
+    },
     "Nightscout" : {
       "comment" : "The title of the Nightscout service",
       "extractionState" : "manual",
@@ -38452,6 +38433,17 @@
         }
       }
     },
+    "This CGM driver is a work in progress and may behave unexpectedly or contain errors. By continuing, you confirm that you have read and agree to this warning." : {
+      "comment" : "Disclaimer text shown before setting up an experimental CGM driver",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эта версия драйвера CGM находится в разработке и может работать неожиданным образом или содержать ошибки. Продолжая, вы подтверждаете, что прочитали это предупреждение и соглашаетесь с ним."
+          }
+        }
+      }
+    },
     "This is the development version of Loop, built from the dev branch. Any updates on this branch may contain new, untested features, and may be unsafe. If you are not a tester, please do not use this branch, and switch to main." : {
       "comment" : "Body of the warning shown at launch on development builds",
       "localizations" : {
@@ -41950,6 +41942,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "尝试重启时 %1$@ 发生错误。\n\n%2$@"
+          }
+        }
+      }
+    },
+    "Work in progress" : {
+      "comment" : "Title of the disclaimer shown before setting up an experimental CGM driver",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В разработке"
           }
         }
       }
